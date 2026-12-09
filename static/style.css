@@ -1,0 +1,333 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #16803c;
+    --dark-green: #14532d;
+    --light-green: #eaf7ee;
+    --red: #b91c1c;
+    --white: #ffffff;
+    --background: #f3f6f4;
+    --text: #222222;
+    --border: #dce5df;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: var(--white);
+    padding: 24px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: var(--dark-green);
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: var(--green);
+}
+
+
+/* =========================
+   FORMS
+========================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0 14px;
+
+    border: 1px solid #cbd5ce;
+    border-radius: 7px;
+
+    font-size: 15px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 128, 60, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    background: var(--green);
+    color: var(--white);
+
+    border: none;
+    padding: 11px 19px;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--dark-green);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#logoutBtn {
+    background: var(--red);
+}
+
+#logoutBtn:hover {
+    background: #7f1d1d;
+}
+
+
+/* =========================
+   PRODUCT AND ORDER ITEMS
+========================= */
+
+.item {
+    padding: 16px;
+    margin: 12px 0;
+
+    background: var(--light-green);
+    border-radius: 8px;
+
+    border-left: 5px solid var(--green);
+}
+
+.item h3 {
+    margin-bottom: 8px;
+}
+
+.item p {
+    margin: 6px 0;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+p {
+    margin: 10px 0;
+}
+
+strong {
+    color: var(--dark-green);
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: var(--white);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--light-green);
+    color: var(--dark-green);
+}
+
+
+/* =========================
+   STATUS LABELS
+========================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e5e7eb;
+}
+
+
+/* =========================
+   FILE UPLOAD
+========================= */
+
+input[type="file"] {
+    background: #f9fafb;
+    padding: 10px;
+}
+
+
+/* =========================
+   HIDDEN ELEMENTS
+========================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    main {
+        margin: 12px auto;
+        padding: 10px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    button {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE SCREENS
+========================= */
+
+@media (max-width: 480px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+}
