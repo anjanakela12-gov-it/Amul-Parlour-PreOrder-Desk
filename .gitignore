@@ -40,3 +40,9 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Backend uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Backup files
+*.backup

@@ -120,7 +120,7 @@ async function showDashboard() {
         document.getElementById("adminPanel").hidden =
             currentUser.role !== "admin";
 
-        document.getElementById("filePanel").hidden =
+        if (document.getElementById("filePanel")) document.getElementById("filePanel").hidden =
             !["admin", "parlour_manager"].includes(currentUser.role);
 
         if (currentUser.role === "customer") {
@@ -190,7 +190,7 @@ async function loadProducts() {
 // ADMIN ADD PRODUCT
 // ==========================================
 
-document.getElementById("productForm").addEventListener("submit", async (e) => {
+document.getElementById("productForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const product = {
@@ -556,7 +556,7 @@ async function loadAnalytics() {
 // FILE UPLOAD
 // ==========================================
 
-document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+document.getElementById("uploadForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const parlourId = Number(
@@ -610,7 +610,7 @@ document.getElementById("uploadForm").addEventListener("submit", async (e) => {
 // FILE DOWNLOAD
 // ==========================================
 
-document.getElementById("downloadForm").addEventListener("submit", async (e) => {
+document.getElementById("downloadForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const parlourId = Number(

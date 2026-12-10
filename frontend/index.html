@@ -149,7 +149,30 @@
 
         </section>
 
-    </section>
+    
+        <!-- FILE MANAGEMENT -->
+        <section id="filePanel" hidden>
+            <div class="card">
+                <h3>Upload Parlour File</h3>
+                <form id="uploadForm">
+                    <input type="number" id="uploadParlourId" placeholder="Parlour ID" min="1" required>
+                    <input type="file" id="uploadFile" required>
+                    <button type="submit">Upload File</button>
+                </form>
+                <p id="uploadMessage"></p>
+            </div>
+
+            <div class="card">
+                <h3>Download Parlour File</h3>
+                <form id="downloadForm">
+                    <input type="number" id="downloadParlourId" placeholder="Parlour ID" min="1" required>
+                    <input type="text" id="downloadFilename" placeholder="Enter filename" required>
+                    <button type="submit">Download File</button>
+                </form>
+                <p id="downloadMessage"></p>
+            </div>
+        </section>
+</section>
 
 </main>
 

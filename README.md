@@ -1,250 +1,124 @@
-# Amul Parlour Pre-Order Desk
+﻿# Amul Parlour Pre-Order Desk
 
-A role-based pre-order management system for Amul Parlours, built using FastAPI, SQLAlchemy, SQLite, and HTML, CSS, and JavaScript.
+A full-stack pre-order management system for Amul parlours using FastAPI, SQLAlchemy, SQLite, JWT authentication, and HTML/CSS/JavaScript.
 
-## 1. Project Overview
+## Project Structure
 
-The Amul Parlour Pre-Order Desk helps customers place orders in advance, allows parlour managers to manage orders and complaints, and gives administrators control over products, stock, and business analytics.
+- backend/app - FastAPI application
+- backend/tests - Automated tests
+- backend/seed_data - CSV seed data
+- backend/sql - Analytics SQL query
+- backend/uploads - Uploaded files
+- frontend - HTML, CSS and JavaScript
+- backend/requirements.txt - Python dependencies
 
-### Main Features
+## Technologies
 
-- User registration and token-based login.
-- Role-based access control.
-- Product and stock management.
-- Customer pre-order placement.
-- Order status tracking.
-- Complaint submission and offline AI-based triage.
-- Admin analytics and revenue reporting.
-- File upload and download.
-- Browser-based web console.
+- Python 3.11+
+- FastAPI
+- SQLAlchemy
+- SQLite
+- JWT Authentication
+- Pydantic
+- HTML, CSS and JavaScript
+- Pytest
 
-## 2. Technologies Used
+## User Roles
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| FastAPI | REST API |
-| SQLAlchemy | Database ORM |
-| SQLite | Database |
-| PyJWT | Token authentication |
-| Passlib / Bcrypt | Password hashing |
-| Pydantic | Data validation |
-| HTML | Web page structure |
-| CSS | Web page styling |
-| JavaScript | Frontend functionality |
-| Pytest | Automated testing |
+1. Admin - Manages analytics, orders and complaints.
+2. Parlour Manager - Manages orders for their parlour.
+3. Customer - Views products, places orders and submits complaints.
 
-## 3. Project Architecture
+Public registration creates customer accounts only.
 
-### High-Level Design (HLD)
+## Main Features
 
-The project has three main layers:
+- User registration and login
+- JWT-based authentication
+- Role-based access control
+- Product listing and management
+- Order placement and stock management
+- Order status updates
+- Parlour revenue analytics
+- Complaint submission and offline triage
+- File upload and download endpoints
+- Automated backend tests
 
-1. Frontend: HTML, CSS, and JavaScript web console.
-2. Backend: FastAPI handles authentication, orders, products, complaints, and analytics.
-3. Database: SQLite stores users, parlours, products, orders, and complaints.
+## Order Status Flow
 
-### Low-Level Design (LLD)
+placed -> accepted -> preparing -> ready -> collected
 
-- API routes receive and validate requests.
-- Dependencies manage database sessions and authentication.
-- SQLAlchemy models represent database tables.
-- Pydantic schemas validate incoming and outgoing data.
-- Security module handles password hashing and JWT tokens.
-- Triage module processes complaints using the offline mock AI.
+A customer can cancel an order while it is still in the placed state. Stock is restored when an eligible order is cancelled.
 
-## 4. Project Structure
+## Main API Endpoints
 
-```text
-Amul_PreOrder_Project/
-│
-├── app/
-│   ├── main.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── database.py
-│   ├── config.py
-│   ├── security.py
-│   ├── deps.py
-│   ├── seed.py
-│   └── triage.py
-│
-├── seed_data/
-├── sql/
-│   └── analytics.sql
-├── static/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── tests/
-├── uploads/
-│
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── make_seed.py
-└── README.md
-```
+- POST /register - Customer registration
+- POST /login - Login
+- GET /products - List products
+- POST /products - Add product (admin)
+- POST /orders - Place order
+- GET /orders - View permitted orders
+- GET /orders/{order_id} - View order details
+- PATCH /orders/{order_id}/status - Update order status
+- GET /admin/analytics/parlours - Revenue analytics
+- POST /complaints - Submit complaint
+- GET /complaints - View permitted complaints
+- POST /parlours/{parlour_id}/files - Upload file
+- GET /parlours/{parlour_id}/files/{filename} - Download file
 
-## 5. User Roles
+## Offline Complaint Triage
 
-| Role | Responsibilities |
-|---|---|
-| Admin | Manage products, view analytics, manage orders and complaints |
-| Parlour Manager | Manage orders and complaints for their parlour |
-| Customer | Register, log in, view products, place orders, and submit complaints |
+The complaint triage feature uses the supplied mock_desk_ai.py module. It works in mock mode without an external AI API, network request or API key.
 
-## 6. Database Tables
+## Revenue Analytics SQL
 
-| Table | Description |
-|---|---|
-| parlours | Stores parlour information |
-| users | Stores user details and roles |
-| products | Stores product and stock information |
-| orders | Stores customer orders |
-| order_items | Stores products and quantities in each order |
-| complaints | Stores customer complaints and triage results |
+The SQL query is available at backend/sql/analytics.sql. It calculates completed-order count, total revenue and average order value for each parlour.
 
-## 7. Order Status Flow
+## Installation and Setup
 
-```text
-Placed
-  |
-  v
-Accepted
-  |
-  v
-Preparing
-  |
-  v
-Ready
-  |
-  v
-Collected
-```
+1. Create virtual environment: python -m venv venv
+2. Activate: .\venv\Scripts\Activate.ps1
+3. Install dependencies: python -m pip install -r backend/requirements.txt
+4. Create backend/.env using backend/.env.example as a template.
+5. Set a strong private JWT_SECRET in backend/.env.
 
-An order can also be cancelled when the applicable role and order status permit it.
+### Start Backend
 
-When an eligible order is cancelled, reserved stock is restored.
-
-## 8. API Endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | /register | Register customer |
-| POST | /auth/register | Registration alias |
-| POST | /auth/login | User login |
-| POST | /login | Login alias |
-| GET | /products | View products |
-| POST | /products | Add product |
-| POST | /orders | Create order |
-| GET | /orders | List accessible orders |
-| GET | /orders/{order_id} | Get order details |
-| PATCH | /orders/{order_id}/status | Update order status |
-| POST | /complaints | Submit complaint |
-| GET | /complaints | View accessible complaints |
-| PATCH | /complaints/{complaint_id}/status | Update complaint status |
-| GET | /admin/analytics/parlours | Parlour revenue analytics |
-
-## 9. Complaint AI Triage
-
-The complaint triage module uses an offline mock AI implementation.
-
-It processes complaint text and returns:
-
-- Category
-- Priority
-- Sentiment
-- Summary
-- Review requirement
-- Embedding
-
-The project uses mock mode and does not require an external AI API key or network request for complaint triage.
-
-## 10. SQL Analytics
-
-The file `sql/analytics.sql` calculates:
-
-- Completed orders per parlour.
-- Total revenue.
-- Average order value.
-
-Only orders with `collected` status are included in revenue calculations.
-
-Parlours without completed orders are also included.
-
-## 11. Installation and Setup
-
-### Step 1: Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Step 2: Activate Virtual Environment
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### Step 3: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4: Configure Environment
-
-Create a `.env` file in the project root using `.env.example` as a reference.
-
-Set a secure JWT_SECRET before running the application.
-
-### Step 5: Run FastAPI Server
-
-```bash
+cd backend
 python -m uvicorn app.main:app --reload
-```
 
-### Step 6: Open API Documentation
+Backend: http://127.0.0.1:8000
+API Docs: http://127.0.0.1:8000/docs
 
-```text
-http://127.0.0.1:8000/docs
-```
+### Start Frontend
 
-## 12. Testing
+Open another PowerShell terminal in the project root and run:
+python -m http.server 5500 --directory frontend
 
-The project includes automated tests using Pytest.
+Open http://127.0.0.1:5500
 
-Test modules:
+## Automated Tests
 
-- `test_auth.py`
-- `test_orders.py`
-- `test_triage.py`
+Run tests from the backend directory:
 
-Run tests using:
+python -m pytest -v
 
-```bash
-pytest -v
-```
+The automated test suite passed 11 tests in the development environment.
 
-## 13. Security
+## Security and Important Notes
 
-- Passwords are stored as hashes.
-- JWT tokens are used for authentication.
-- Role-based access control protects restricted operations.
-- Environment secrets are stored in `.env`.
-- Database files and uploaded files are excluded from Git.
+- Passwords are hashed before storage.
+- JWT tokens protect authenticated endpoints.
+- Role checks restrict protected operations.
+- Uploaded filenames are handled safely.
+- Keep backend/.env private. Never upload it to GitHub.
+- Database files and runtime uploads should not be committed.
+- The seed script resets database tables. Run it only when you intentionally want to recreate the database.
+- File upload and download endpoints are implemented, but should be tested separately before relying on them.
 
-## 14. Future Improvements
+## Future Improvements
 
-- Better order notifications.
-- Advanced inventory reporting.
-- Improved complaint classification.
-- More detailed admin dashboard.
-- Production database support.
-
-## 15. Project Goal
-
-The goal of this project is to build a practical pre-order management system that improves customer experience, stock management, complaint handling, and parlour operations.
+- Add database migrations.
+- Add pagination and filtering.
+- Improve frontend validation and error messages.
+- Add more automated integration tests.
