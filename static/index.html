@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,7 +18,6 @@
 
     <!-- LOGIN -->
     <section id="loginSection" class="card">
-
         <h2>Login</h2>
 
         <form id="loginForm">
@@ -44,16 +42,13 @@
         </form>
 
         <p id="registerMessage"></p>
-
     </section>
-
 
     <!-- DASHBOARD -->
     <section id="dashboard" hidden>
 
         <h2>Dashboard</h2>
         <p id="welcome"></p>
-
 
         <!-- CUSTOMER DASHBOARD -->
         <section id="customerPanel" hidden>
@@ -68,7 +63,6 @@
                 <h3>Place Order</h3>
 
                 <form id="orderForm">
-
                     <input type="number" id="parlourId"
                            placeholder="Parlour ID" min="1" required>
 
@@ -85,7 +79,6 @@
                         required></textarea>
 
                     <button type="submit">Place Order</button>
-
                 </form>
 
                 <p id="orderMessage"></p>
@@ -101,7 +94,6 @@
                 <h3>Submit Complaint</h3>
 
                 <form id="complaintForm">
-
                     <input type="number" id="complaintParlour"
                            placeholder="Parlour ID" min="1" required>
 
@@ -110,14 +102,12 @@
                         minlength="10" maxlength="500" required></textarea>
 
                     <button type="submit">Submit Complaint</button>
-
                 </form>
 
                 <p id="complaintMessage"></p>
             </div>
 
         </section>
-
 
         <!-- MANAGER DASHBOARD -->
         <section id="managerPanel" hidden>
@@ -136,81 +126,21 @@
 
         </section>
 
-
         <!-- ADMIN DASHBOARD -->
         <section id="adminPanel" hidden>
 
-            <!-- ADD PRODUCT -->
-            <div class="card">
-
-                <h3>Add New Product</h3>
-
-                <form id="productForm">
-
-                    <input
-                        type="number"
-                        id="productParlourId"
-                        placeholder="Parlour ID"
-                        min="1"
-                        required
-                    >
-
-                    <input
-                        type="text"
-                        id="productName"
-                        placeholder="Product Name"
-                        required
-                    >
-
-                    <input
-                        type="text"
-                        id="productCategory"
-                        placeholder="Product Category"
-                        required
-                    >
-
-                    <input
-                        type="number"
-                        id="productPrice"
-                        placeholder="Price in INR"
-                        min="1"
-                        required
-                    >
-
-                    <input
-                        type="number"
-                        id="productStock"
-                        placeholder="Available Stock"
-                        min="0"
-                        required
-                    >
-
-                    <button type="submit">Add Product</button>
-
-                </form>
-
-                <p id="productMessage"></p>
-
-            </div>
-
-
-            <!-- REVENUE ANALYTICS -->
             <div class="card">
                 <h3>Revenue Analytics</h3>
                 <button onclick="loadAnalytics()">Refresh Analytics</button>
                 <div id="analytics"></div>
             </div>
 
-
-            <!-- ALL ORDERS -->
             <div class="card">
                 <h3>All Orders</h3>
                 <button onclick="loadOrders()">Refresh Orders</button>
                 <div id="adminOrders"></div>
             </div>
 
-
-            <!-- ALL COMPLAINTS -->
             <div class="card">
                 <h3>All Complaints</h3>
                 <button onclick="loadComplaints()">Refresh Complaints</button>
@@ -219,78 +149,10 @@
 
         </section>
 
-
-        <!-- FILE UPLOAD AND DOWNLOAD -->
-        <section id="filePanel" class="card" hidden>
-
-            <h2>Document Management</h2>
-
-            <h3>Upload Document</h3>
-
-            <form id="uploadForm">
-
-                <label>Parlour ID</label>
-
-                <input
-                    type="number"
-                    id="uploadParlourId"
-                    min="1"
-                    placeholder="Enter Parlour ID"
-                    required
-                >
-
-                <label>Select File</label>
-
-                <input
-                    type="file"
-                    id="uploadFile"
-                    required
-                >
-
-                <button type="submit">Upload File</button>
-
-            </form>
-
-            <p id="uploadMessage"></p>
-
-            <hr>
-
-            <h3>Download Document</h3>
-
-            <form id="downloadForm">
-
-                <label>Parlour ID</label>
-
-                <input
-                    type="number"
-                    id="downloadParlourId"
-                    min="1"
-                    placeholder="Enter Parlour ID"
-                    required
-                >
-
-                <label>Filename</label>
-
-                <input
-                    type="text"
-                    id="downloadFilename"
-                    placeholder="Enter filename"
-                    required
-                >
-
-                <button type="submit">Download File</button>
-
-            </form>
-
-            <p id="downloadMessage"></p>
-
-        </section>
-
     </section>
 
 </main>
 
 <script src="script.js"></script>
-
 </body>
 </html>

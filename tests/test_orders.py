@@ -84,6 +84,11 @@ def test_order_rejected_when_stock_is_insufficient(
     client, db_session
 ):
     parlour, customer, product = create_test_data(db_session)
+
+    # Stock is 3, but customer requests 5.
+    product.stock = 3
+    db_session.commit()
+
     token = get_customer_token(client)
 
     response = client.post(
@@ -95,7 +100,7 @@ def test_order_rejected_when_stock_is_insufficient(
             "items": [
                 {
                     "product_id": product.id,
-                    "quantity": 20
+                    "quantity": 5
                 }
             ]
         }
@@ -104,7 +109,7 @@ def test_order_rejected_when_stock_is_insufficient(
     assert response.status_code == 409
 
     db_session.refresh(product)
-    assert product.stock == 10
+    assert product.stock == 3
 
 
 def test_cancel_order_restores_stock(client, db_session):
